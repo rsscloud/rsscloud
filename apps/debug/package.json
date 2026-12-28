@@ -22,7 +22,7 @@
         "dotenv": "^17.4.2",
         "express": "^4.22.3",
         "morgan": "^1.12.1",
-        "ws": "^8.22.0",
+        "ws": "^8.23.0",
         "xml2js": "^0.6.2"
     },
     "devDependencies": {

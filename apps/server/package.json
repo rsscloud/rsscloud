@@ -24,7 +24,7 @@
         "express-handlebars": "^9.0.2",
         "markdown-it": "^14.3.3",
         "morgan": "^1.12.1",
-        "ws": "^8.22.0",
+        "ws": "^8.23.0",
         "xmlbuilder": "^15.1.1"
     },
     "devDependencies": {
