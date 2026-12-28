@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.0.4](https://github.com/rsscloud/rsscloud/compare/server-v4.0.3...server-v4.0.4) (2026-12-28)
+
+
+### Bug Fixes
+
+* handle websocket connection errors ([c760a33](https://github.com/rsscloud/rsscloud/commit/c760a33a0eea9fb5a32df292ab1adbae402d0241))
+* handle websocket connection errors ([8f34355](https://github.com/rsscloud/rsscloud/commit/8f34355d7d3eee092e24e9bf647871dc92f5713a))
+
 ## [4.0.3](https://github.com/rsscloud/rsscloud/compare/server-v4.0.2...server-v4.0.3) (2026-12-28)
 
 

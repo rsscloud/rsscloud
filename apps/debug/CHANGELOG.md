@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.7](https://github.com/rsscloud/rsscloud/compare/debug-v1.0.6...debug-v1.0.7) (2026-12-28)
+
+
+### Bug Fixes
+
+* handle websocket connection errors ([c760a33](https://github.com/rsscloud/rsscloud/commit/c760a33a0eea9fb5a32df292ab1adbae402d0241))
+* handle websocket connection errors ([8f34355](https://github.com/rsscloud/rsscloud/commit/8f34355d7d3eee092e24e9bf647871dc92f5713a))
+
 ## [1.0.6](https://github.com/rsscloud/rsscloud/compare/debug-v1.0.5...debug-v1.0.6) (2026-12-28)
 
 
