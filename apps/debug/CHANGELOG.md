@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.6](https://github.com/rsscloud/rsscloud/compare/debug-v1.0.5...debug-v1.0.6) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** update ws, vite and tooling with security advisories ([103eba1](https://github.com/rsscloud/rsscloud/commit/103eba1eb7f23df681b7dbecd1361ceed4e6db10))
+
 ## [1.0.5](https://github.com/rsscloud/rsscloud/compare/debug-v1.0.4...debug-v1.0.5) (2026-10-22)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.3](https://github.com/rsscloud/rsscloud/compare/server-v4.0.2...server-v4.0.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** update ws, vite and tooling with security advisories ([103eba1](https://github.com/rsscloud/rsscloud/commit/103eba1eb7f23df681b7dbecd1361ceed4e6db10))
+
 ## [4.0.2](https://github.com/rsscloud/rsscloud/compare/server-v4.0.1...server-v4.0.2) (2026-10-22)
 
 
