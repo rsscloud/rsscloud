@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
+const net = require('node:net');
 const WebSocket = require('ws');
 const { createSessionStore } = require('./lib/session-store');
 const { createSessionSockets } = require('./session-sockets');
@@ -155,6 +156,51 @@ test('connecting does not replay any prior history — only live broadcasts afte
     await waitUntil(() => received.length === 1);
 
     assert.deepEqual(received.map(e => e.id), ['after-connect']);
+
+    ws.close();
+    server.close();
+});
+
+test('a protocol error closes that client and later connections still work', async() => {
+    const sessionStore = createSessionStore();
+    const { id: sessionId, session } = sessionStore.createSession();
+    const { attach } = createSessionSockets({ sessionStore });
+    const server = http.createServer();
+    attach(server);
+    const port = await listen(server);
+
+    const ws = new WebSocket(`ws://127.0.0.1:${port}/s/${sessionId}/logs`);
+    await waitForOpen(ws);
+    const closed = waitForClose(ws);
+    ws._socket.write(Buffer.from([0x83, 0x80, 0, 0, 0, 0]));
+    assert.equal(await closed, 1002);
+    await waitUntil(() => session.sockets.size === 0);
+
+    const next = new WebSocket(`ws://127.0.0.1:${port}/s/${sessionId}/logs`);
+    await waitForOpen(next);
+
+    next.close();
+    server.close();
+});
+
+test('an unparseable upgrade address is refused and later connections still work', async() => {
+    const sessionStore = createSessionStore();
+    const { id: sessionId } = sessionStore.createSession();
+    const { attach } = createSessionSockets({ sessionStore });
+    const server = http.createServer();
+    attach(server);
+    const port = await listen(server);
+
+    const socket = net.connect(port, '127.0.0.1');
+    const closed = waitForClose(socket);
+    socket.resume();
+    socket.write(
+        'GET // HTTP/1.1\r\nHost: localhost\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\n'
+    );
+    await closed;
+
+    const ws = new WebSocket(`ws://127.0.0.1:${port}/s/${sessionId}/logs`);
+    await waitForOpen(ws);
 
     ws.close();
     server.close();

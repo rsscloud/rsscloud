@@ -1,5 +1,4 @@
-const { WebSocketServer } = require('ws'),
-    { URL } = require('url');
+const { WebSocketServer } = require('ws');
 
 let wss = null;
 
@@ -7,8 +6,7 @@ function initialize(server) {
     wss = new WebSocketServer({ noServer: true });
 
     server.on('upgrade', (request, socket, head) => {
-        const pathname = new URL(request.url, `http://${request.headers.host}`)
-            .pathname;
+        const [pathname] = request.url.split('?');
 
         if (pathname === '/wsLog') {
             wss.handleUpgrade(request, socket, head, ws => {
@@ -21,6 +19,10 @@ function initialize(server) {
 
     wss.on('connection', ws => {
         console.log('WebSocket client connected to /wsLog');
+
+        ws.on('error', error => {
+            console.warn(`WebSocket client error on /wsLog: ${error.message}`);
+        });
 
         ws.on('close', () => {
             console.log('WebSocket client disconnected from /wsLog');
