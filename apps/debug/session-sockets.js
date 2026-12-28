@@ -1,5 +1,4 @@
 const { WebSocketServer } = require('ws');
-const { URL } = require('url');
 
 const LOGS_PATH = /^\/s\/([^/]+)\/logs$/;
 
@@ -11,10 +10,7 @@ function createSessionSockets({ sessionStore }) {
 
     function attach(server) {
         server.on('upgrade', (request, socket, head) => {
-            const pathname = new URL(
-                request.url,
-                `http://${request.headers.host}`
-            ).pathname;
+            const [pathname] = request.url.split('?');
             const match = LOGS_PATH.exec(pathname);
             const session = match && sessionStore.get(match[1]);
 
@@ -25,6 +21,9 @@ function createSessionSockets({ sessionStore }) {
 
             wss.handleUpgrade(request, socket, head, ws => {
                 session.sockets.add(ws);
+                ws.on('error', error => {
+                    console.warn(`Log socket error: ${error.message}`);
+                });
                 ws.on('close', () => session.sockets.delete(ws));
             });
         });
